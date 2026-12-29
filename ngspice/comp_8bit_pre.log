@@ -1,0 +1,146 @@
+
+Note: Compatibility modes selected: hs a
+
+
+Circuit: * =============================================================
+
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+a0                                         1.8
+a1                                         1.8
+a2                                         1.8
+a3                                         1.8
+a4                                         1.8
+a5                                         1.8
+a6                                         1.8
+a7                                           0
+b0                                           0
+b1                                           0
+b2                                           0
+b3                                           0
+b4                                           0
+b5                                           0
+b6                                           0
+b7                                         1.8
+asig                                       127
+bsig                                      -128
+xcomp8.net2                        3.11448e-09
+gt                                         1.8
+xcomp8.net1                        3.11448e-09
+xcomp8.net4                        1.86886e-08
+xcomp8.net3                                1.8
+lt                                 2.33576e-09
+xcomp8.net5                        1.86886e-08
+eq                                 6.35732e-09
+xcomp8.x1.net2                     1.86886e-08
+xcomp8.x1.net5                             1.8
+xcomp8.x1.net1                     2.33576e-09
+xcomp8.net6                                1.8
+xcomp8.x1.net3                     1.86886e-08
+xcomp8.x1.net4                             1.8
+xcomp8.x1.net6                     2.33576e-09
+xcomp8.net7                                1.8
+xcomp8.x2.net2                     1.86886e-08
+xcomp8.x2.net5                             1.8
+xcomp8.x2.net1                     2.33576e-09
+xcomp8.net10                               1.8
+xcomp8.x2.net3                     1.86886e-08
+xcomp8.x2.net4                             1.8
+xcomp8.x2.net6                     2.33576e-09
+xcomp8.net11                               1.8
+xcomp8.x4.net2                     1.86886e-08
+xcomp8.x4.net5                             1.8
+xcomp8.x4.net1                     2.33576e-09
+xcomp8.net9                                1.8
+xcomp8.x4.net3                     1.86886e-08
+xcomp8.x4.net4                             1.8
+xcomp8.x4.net6                     2.33576e-09
+xcomp8.net8                                1.8
+xcomp8.x6.net2                     1.86886e-08
+xcomp8.x6.net5                             1.8
+xcomp8.x6.net1                     2.33576e-09
+xcomp8.net12                               1.8
+xcomp8.x6.net3                     1.86886e-08
+xcomp8.x6.net4                             1.8
+xcomp8.x6.net6                     2.33576e-09
+xcomp8.net13                               1.8
+bsb#branch                                   0
+bsa#branch                                   0
+vb7#branch                                   0
+vb6#branch                                   0
+vb5#branch                                   0
+vb4#branch                                   0
+vb3#branch                                   0
+vb2#branch                                   0
+vb1#branch                                   0
+vb0#branch                                   0
+va7#branch                                   0
+va6#branch                                   0
+va5#branch                                   0
+va4#branch                                   0
+va3#branch                                   0
+va2#branch                                   0
+va1#branch                                   0
+va0#branch                                   0
+vvdd#branch                       -1.55678e-10
+
+
+No. of Data Rows : 130074
+
+  Measurements for Transient Analysis
+
+vlt_1               =  2.33576e-09
+veq_1               =  6.35732e-09
+vgt_1               =  1.80000e+00
+vlt_2               =  1.80000e+00
+veq_2               =  4.44041e-09
+vgt_2               =  7.79580e-06
+vlt_3               =  3.86585e-06
+veq_3               =  1.80000e+00
+vgt_3               =  -2.38235e-06
+vlt_4               =  1.61888e-06
+veq_4               =  1.80000e+00
+vgt_4               =  -9.04642e-07
+tpd_fall_b3         =  3.45330e-10 targ=  5.03703e-08 trig=  5.00250e-08
+tpd_rise_b3         =  5.25488e-10 targ=  6.05505e-08 trig=  6.00250e-08
+tpd_fall_a7         =  3.71939e-10 targ=  7.03969e-08 trig=  7.00250e-08
+tpd_rise_a7         =  5.61250e-10 targ=  8.05863e-08 trig=  8.00250e-08
+tpd_fall_a0all      =  3.67054e-10 targ=  9.03921e-08 trig=  9.00250e-08
+tpd_rise_a0all      =  5.65015e-10 targ=  1.00590e-07 trig=  1.00025e-07
+tpd_fall_b0         =  3.21510e-10 targ=  1.10347e-07 trig=  1.10025e-07
+tpd_rise_b0         =  4.95022e-10 targ=  1.20520e-07 trig=  1.20025e-07
+tpd_b3              =  5.25488e-10
+tpd_a7              =  5.61250e-10
+tpd_a0all           =  5.65015e-10
+tpd_b0              =  4.95022e-10
+tpd_max             =  5.65015e-10
+i_avg               =  -5.72924e-06 from=  5.00000e-08 to=  1.30000e-07
+p_total             =  1.03126e-05
+
+
+Total analysis time (seconds) = 54.0559
+
+Total elapsed time (seconds) = 80.701 
+
+Total DRAM available = 7938.824 MB.
+DRAM currently available = 6510.344 MB.
+Maximum ngspice program size =  267.641 MB.
+Current ngspice program size =  204.043 MB.
+
+Shared ngspice pages =   10.219 MB.
+Text (code) pages =    6.434 MB.
+Stack = 0 bytes.
+Library pages =  248.320 MB.
+

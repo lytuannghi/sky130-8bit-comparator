@@ -1,0 +1,32 @@
+** sch_path: sky130_comp_8bit/xschem/comp_8bit.sch
+.subckt comp_8bit VDD B7 GND A7 A6 B6 A5 GT B5 A4 B4 LT A3 EQ B3 A2 B2 A1 B1 A0 B0
+*.PININFO EQ:O LT:O GT:O B0:I A0:I B2:I A2:I B1:I A1:I B6:I A6:I B7:I A7:I B4:I A4:I B5:I A5:I B3:I A3:I VDD:I GND:I
+x10 net4 net2 net1 GND GND VDD VDD GT sky130_fd_sc_hd__o21ai_1
+x11 net3 GT GND GND VDD VDD LT sky130_fd_sc_hd__nor2_1
+x39 net4 net5 GND GND VDD VDD net3 sky130_fd_sc_hd__nor2_1
+x40 GT net3 GND GND VDD VDD EQ sky130_fd_sc_hd__nor2b_1
+x1 GND VDD B7 net6 A7 A6 net7 B6 comp_2bit
+x2 GND VDD A5 net10 B5 A4 net11 B4 comp_2bit
+x4 GND VDD A3 net9 B3 A2 net8 B2 comp_2bit
+x6 GND VDD A1 net12 B1 A0 net13 B0 comp_2bit
+x9 net10 net7 net6 GND GND VDD VDD net1 sky130_fd_sc_hd__a21oi_1
+x20 net7 net11 GND GND VDD VDD net4 sky130_fd_sc_hd__nand2_1
+x3 net12 net8 net9 GND GND VDD VDD net2 sky130_fd_sc_hd__a21oi_1
+x5 net8 net13 GND GND VDD VDD net5 sky130_fd_sc_hd__nand2_1
+.ends
+
+* expanding   symbol:  comp_2bit.sym # of pins=8
+** sym_path: sky130_comp_8bit/xschem/comp_2bit.sym
+** sch_path: sky130_comp_8bit/xschem/comp_2bit.sch
+.subckt comp_2bit GND VDD A1 G B1 A0 P B0
+*.PININFO B0:I A0:I B1:I A1:I G:O P:O GND:I VDD:I
+x2 net5 A1 GND GND VDD VDD net2 sky130_fd_sc_hd__nand2_1
+x3 A1 net5 GND GND VDD VDD net1 sky130_fd_sc_hd__nor2_1
+x4 net3 net1 net2 GND GND VDD VDD G sky130_fd_sc_hd__o21ai_1
+x5 B0 GND GND VDD VDD net4 sky130_fd_sc_hd__inv_1
+x6 net4 A0 GND GND VDD VDD net3 sky130_fd_sc_hd__nand2_1
+x7 A0 net4 GND GND VDD VDD net6 sky130_fd_sc_hd__nor2_1
+x8 net6 net1 GND GND VDD VDD P sky130_fd_sc_hd__nor2_1
+x41 B1 GND GND VDD VDD net5 sky130_fd_sc_hd__inv_1
+.ends
+

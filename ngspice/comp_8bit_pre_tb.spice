@@ -1,0 +1,134 @@
+* =============================================================
+* Testbench: 8-bit Signed Comparator (PRE-LAYOUT, Gate-level)
+* Process  : SkyWater SKY130 (sky130A), corner tt, VDD = 1.8 V
+* Load     : 0.01 pF (10 fF) on LT, EQ, GT (same as OpenSTA / post-layout)
+* Edges    : 50 ps rise/fall on every input (same as post-layout)
+*
+* PHASE 1 (0 -> 40 ns)    : functional check, boundary vectors
+*   (A,B) = (127,-128) -> GT | (-1,0) -> LT | (-128,-128) -> EQ | (0,0) -> EQ
+* PHASE 2 (50 -> 130 ns)  : propagation delay (50% VDD = 0.9 V)
+*   B3->EQ (STA critical path), A7->EQ, all-A->EQ, B0->EQ
+*   tpd_max = max of all measured delays
+* Each vector is held for 10 ns (= one period at 100 MHz)
+* =============================================================
+
+* ---- Include PDK libs ----------------------------------------
+.lib $PDK_ROOT/$PDK/libs.tech/combined/sky130.lib.spice tt
+.include $PDK_ROOT/$PDK/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice
+
+* ---- Include Pre-layout Netlist (kiem tra lai duong dan file) --
+.include ../xschem/comp_8bit.spice
+
+* ---- Global supply -------------------------------------------
+.global VDD GND
+Vvdd VDD 0 DC 1.8
+
+* ---- Stimulus: one PWL source per input bit -------------------
+* Vector table (start time, A, B, expected):
+*   t=  0 ns  A= 127  B=-128  -> GT
+*   t= 10 ns  A=  -1  B=   0  -> LT
+*   t= 20 ns  A=-128  B=-128  -> EQ
+*   t= 30 ns  A=   0  B=   0  -> EQ
+*   t= 50 ns  A=   0  B=   8  -> LT
+*   t= 60 ns  A=   0  B=   0  -> EQ
+*   t= 70 ns  A=-128  B=   0  -> LT
+*   t= 80 ns  A=   0  B=   0  -> EQ
+*   t= 90 ns  A=  -1  B=   0  -> LT
+*   t=100 ns  A=   0  B=   0  -> EQ
+*   t=110 ns  A=   0  B=   1  -> LT
+*   t=120 ns  A=   0  B=   0  -> EQ
+
+Va0 A0 0 PWL(0ns 1.8 20ns 1.8 20.05ns 0 90ns 0 90.05ns 1.8 100ns 1.8 100.05ns 0 130ns 0)
+Va1 A1 0 PWL(0ns 1.8 20ns 1.8 20.05ns 0 90ns 0 90.05ns 1.8 100ns 1.8 100.05ns 0 130ns 0)
+Va2 A2 0 PWL(0ns 1.8 20ns 1.8 20.05ns 0 90ns 0 90.05ns 1.8 100ns 1.8 100.05ns 0 130ns 0)
+Va3 A3 0 PWL(0ns 1.8 20ns 1.8 20.05ns 0 90ns 0 90.05ns 1.8 100ns 1.8 100.05ns 0 130ns 0)
+Va4 A4 0 PWL(0ns 1.8 20ns 1.8 20.05ns 0 90ns 0 90.05ns 1.8 100ns 1.8 100.05ns 0 130ns 0)
+Va5 A5 0 PWL(0ns 1.8 20ns 1.8 20.05ns 0 90ns 0 90.05ns 1.8 100ns 1.8 100.05ns 0 130ns 0)
+Va6 A6 0 PWL(0ns 1.8 20ns 1.8 20.05ns 0 90ns 0 90.05ns 1.8 100ns 1.8 100.05ns 0 130ns 0)
+Va7 A7 0 PWL(0ns 0 10ns 0 10.05ns 1.8 30ns 1.8 30.05ns 0 70ns 0 70.05ns 1.8 80ns 1.8 80.05ns 0 90ns 0 90.05ns 1.8 100ns 1.8 100.05ns 0 130ns 0)
+
+Vb0 B0 0 PWL(0ns 0 110ns 0 110.05ns 1.8 120ns 1.8 120.05ns 0 130ns 0)
+Vb1 B1 0 PWL(0ns 0 130ns 0)
+Vb2 B2 0 PWL(0ns 0 130ns 0)
+Vb3 B3 0 PWL(0ns 0 50ns 0 50.05ns 1.8 60ns 1.8 60.05ns 0 130ns 0)
+Vb4 B4 0 PWL(0ns 0 130ns 0)
+Vb5 B5 0 PWL(0ns 0 130ns 0)
+Vb6 B6 0 PWL(0ns 0 130ns 0)
+Vb7 B7 0 PWL(0ns 1.8 10ns 1.8 10.05ns 0 20ns 0 20.05ns 1.8 30ns 1.8 30.05ns 0 130ns 0)
+
+* ---- Decoded buses for plotting (ideal, no loading on the circuit) ----
+* Asig / Bsig = signed value of A / B (two's complement), for Figure 3.8
+Bsa Asig 0 V='(-128*v(A7)+64*v(A6)+32*v(A5)+16*v(A4)+8*v(A3)+4*v(A2)+2*v(A1)+1*v(A0))/1.8'
+Bsb Bsig 0 V='(-128*v(B7)+64*v(B6)+32*v(B5)+16*v(B4)+8*v(B3)+4*v(B2)+2*v(B1)+1*v(B0))/1.8'
+
+* ---- DUT: 8-bit Comparator (doi chieu thu tu chan voi .subckt) ----
+Xcomp8 VDD B7 GND A7 A6 B6 A5 GT B5 A4 B4 LT A3 EQ B3 A2 B2 A1 B1 A0 B0 comp_8bit
+
+* ---- Load capacitance (10 fF = 0.01 pF matching OpenSTA) -----
+Cload_eq EQ 0 0.01pF
+Cload_lt LT 0 0.01pF
+Cload_gt GT 0 0.01pF
+
+* ---- Batch mode simulation -----------------------------------
+.tran 1ps 130ns
+.save v(A0) v(A1) v(A2) v(A3) v(A4) v(A5) v(A6) v(A7)
+.save v(B0) v(B1) v(B2) v(B3) v(B4) v(B5) v(B6) v(B7)
+.save v(Asig) v(Bsig) v(LT) v(EQ) v(GT) i(Vvdd)
+
+* =============== PHASE 1: functional check ===================
+* Sample outputs 0.1 ns before the next vector (settled). Expect ~1.8 (=1) or ~0 (=0)
+* vector 1: A=127, B=-128 -> expected GT=1
+.meas tran vlt_1 find v(LT) at=9.9ns
+.meas tran veq_1 find v(EQ) at=9.9ns
+.meas tran vgt_1 find v(GT) at=9.9ns
+* vector 2: A=-1, B=0 -> expected LT=1
+.meas tran vlt_2 find v(LT) at=19.9ns
+.meas tran veq_2 find v(EQ) at=19.9ns
+.meas tran vgt_2 find v(GT) at=19.9ns
+* vector 3: A=-128, B=-128 -> expected EQ=1
+.meas tran vlt_3 find v(LT) at=29.9ns
+.meas tran veq_3 find v(EQ) at=29.9ns
+.meas tran vgt_3 find v(GT) at=29.9ns
+* vector 4: A=0, B=0 -> expected EQ=1
+.meas tran vlt_4 find v(LT) at=39.9ns
+.meas tran veq_4 find v(EQ) at=39.9ns
+.meas tran vgt_4 find v(GT) at=39.9ns
+
+* =============== PHASE 2: propagation delay (50% VDD) ========
+* td = start of the search window, set just before each input edge
+* B3 -> EQ
+.meas tran tpd_fall_b3 trig v(B3) val=0.9 rise=1 td=45ns targ v(EQ) val=0.9 fall=1 td=45ns
+.meas tran tpd_rise_b3 trig v(B3) val=0.9 fall=1 td=55ns targ v(EQ) val=0.9 rise=1 td=55ns
+* A7 -> EQ
+.meas tran tpd_fall_a7 trig v(A7) val=0.9 rise=1 td=65ns targ v(EQ) val=0.9 fall=1 td=65ns
+.meas tran tpd_rise_a7 trig v(A7) val=0.9 fall=1 td=75ns targ v(EQ) val=0.9 rise=1 td=75ns
+* A0 -> EQ
+.meas tran tpd_fall_a0all trig v(A0) val=0.9 rise=1 td=85ns targ v(EQ) val=0.9 fall=1 td=85ns
+.meas tran tpd_rise_a0all trig v(A0) val=0.9 fall=1 td=95ns targ v(EQ) val=0.9 rise=1 td=95ns
+* B0 -> EQ
+.meas tran tpd_fall_b0 trig v(B0) val=0.9 rise=1 td=105ns targ v(EQ) val=0.9 fall=1 td=105ns
+.meas tran tpd_rise_b0 trig v(B0) val=0.9 fall=1 td=115ns targ v(EQ) val=0.9 rise=1 td=115ns
+
+* Critical path per STA: B3 -> EQ & max over all vectors tested
+.meas tran tpd_b3    param='max(tpd_fall_b3, tpd_rise_b3)'
+.meas tran tpd_a7    param='max(tpd_fall_a7, tpd_rise_a7)'
+.meas tran tpd_a0all param='max(tpd_fall_a0all, tpd_rise_a0all)'
+.meas tran tpd_b0    param='max(tpd_fall_b0, tpd_rise_b0)'
+.meas tran tpd_max   param='max(max(tpd_b3, tpd_a7), max(tpd_a0all, tpd_b0))'
+
+* Average power over phase 2 (vector changes every 10 ns = 100 MHz input rate)
+.meas tran i_avg   avg i(Vvdd) from=50ns to=130ns
+.meas tran p_total param='-1.8 * i_avg'
+
+* ---- Interactive mode (bo dau * neu muon xem song bang gui) --
+*.control
+*run
+*write comp_8bit_pre.raw all
+* Hinh 3.8 (phase 1): A, B (signed), GT, LT, EQ
+*plot v(Asig) v(Bsig) xlimit 0 40n
+*plot v(GT) v(LT)+2 v(EQ)+4 xlimit 0 40n
+* Phase 2: B3 -> EQ
+*plot v(B3) v(EQ)+2 xlimit 45n 75n
+*.endc
+
+.end

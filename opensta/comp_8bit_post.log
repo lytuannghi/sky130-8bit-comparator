@@ -1,0 +1,101 @@
+OpenSTA 3.1.0 1eb2e9b11d Copyright (c) 2026, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+Annotated 138 pin activities.
+ time 1ns
+ capacitance 1pF
+ resistance 1kohm
+ voltage 1v
+ current 1mA
+ power 1nW
+ distance 1um
+Found 0 unannotated drivers.
+Found 0 partially unannotated drivers.
+Startpoint: B0 (input port clocked by clk)
+Endpoint: EQ (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          0.00    0.00 v input external delay
+     1    0.00    0.01    0.01    0.01 v B0 (in)
+                  0.01    0.00    0.01 v x6/x5/A (sky130_fd_sc_hd__inv_1)
+     2    0.01    0.05    0.05    0.06 ^ x6/x5/Y (sky130_fd_sc_hd__inv_1)
+                  0.05    0.00    0.06 ^ x6/x6/A (sky130_fd_sc_hd__nand2_1)
+     1    0.00    0.04    0.05    0.11 v x6/x6/Y (sky130_fd_sc_hd__nand2_1)
+                  0.04    0.00    0.11 v x6/x4/A1 (sky130_fd_sc_hd__o21ai_1)
+     1    0.01    0.14    0.15    0.26 ^ x6/x4/Y (sky130_fd_sc_hd__o21ai_1)
+                  0.14    0.00    0.26 ^ x3/A1 (sky130_fd_sc_hd__a21oi_1)
+     1    0.00    0.06    0.08    0.35 v x3/Y (sky130_fd_sc_hd__a21oi_1)
+                  0.06    0.00    0.35 v x10/A2 (sky130_fd_sc_hd__o21ai_1)
+     3    0.02    0.34    0.30    0.64 ^ x10/Y (sky130_fd_sc_hd__o21ai_1)
+                  0.34    0.00    0.64 ^ x40/A (sky130_fd_sc_hd__nor2b_1)
+     1    0.01    0.11    0.14    0.78 v x40/Y (sky130_fd_sc_hd__nor2b_1)
+                  0.11    0.00    0.78 v EQ (out)
+                                  0.78   data arrival time
+
+                  0.00   10.00   10.00   clock clk (rise edge)
+                          0.00   10.00   clock network delay (ideal)
+                          0.00   10.00   clock reconvergence pessimism
+                         -0.20    9.80   output external delay
+                                  9.80   data required time
+-----------------------------------------------------------------------------
+                                  9.80   data required time
+                                 -0.78   data arrival time
+-----------------------------------------------------------------------------
+                                  9.02   slack (MET)
+
+
+Startpoint: A4 (input port clocked by clk)
+Endpoint: GT (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          0.00    0.00 v input external delay
+     2    0.01    0.02    0.01    0.01 v A4 (in)
+                  0.02    0.00    0.01 v x2/x7/A (sky130_fd_sc_hd__nor2_1)
+     1    0.00    0.08    0.09    0.10 ^ x2/x7/Y (sky130_fd_sc_hd__nor2_1)
+                  0.08    0.00    0.10 ^ x2/x8/A (sky130_fd_sc_hd__nor2_1)
+     1    0.00    0.04    0.06    0.15 v x2/x8/Y (sky130_fd_sc_hd__nor2_1)
+                  0.04    0.00    0.15 v x20/B (sky130_fd_sc_hd__nand2_1)
+     2    0.01    0.07    0.08    0.23 ^ x20/Y (sky130_fd_sc_hd__nand2_1)
+                  0.07    0.00    0.23 ^ x10/A1 (sky130_fd_sc_hd__o21ai_1)
+     3    0.02    0.12    0.14    0.38 v x10/Y (sky130_fd_sc_hd__o21ai_1)
+                  0.12    0.00    0.38 v GT (out)
+                                  0.38   data arrival time
+
+                  0.00    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          0.00    0.00   clock reconvergence pessimism
+                          0.02    0.02   output external delay
+                                  0.02   data required time
+-----------------------------------------------------------------------------
+                                  0.02   data required time
+                                 -0.38   data arrival time
+-----------------------------------------------------------------------------
+                                  0.36   slack (MET)
+
+
+tns max 0.00
+wns max 0.00
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Combinational          2.38e-06   4.28e-06   1.04e-10   6.67e-06 100.0%
+Clock                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  2.38e-06   4.28e-06   1.04e-10   6.67e-06 100.0%
+                          35.7%      64.3%       0.0%

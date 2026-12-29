@@ -1,0 +1,9 @@
+leaf cells: 40   signal nets: 56
+total signal-net wire C: 65.92 fF
+  x6/G                   2.785 fF
+  x2/G                   2.785 fF
+  B4                     2.617 fF
+  B0                     2.614 fF
+  B2                     2.611 fF
+  B6                     2.608 fF
+wrote comp_8bit_post.v and comp_8bit.spef

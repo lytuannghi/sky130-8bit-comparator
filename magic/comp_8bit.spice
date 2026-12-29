@@ -1,0 +1,74 @@
+* NGSPICE file created from comp_8bit.ext - technology: sky130A
+
+.subckt sky130_fd_sc_hd__nand2_1 A B VGND VNB VPB VPWR Y
+X0 VPWR A Y VPB sky130_fd_pr__pfet_01v8_hvt ad=0.26 pd=2.52 as=0.135 ps=1.27 w=1 l=0.15
+X1 Y A a_113_47# VNB sky130_fd_pr__nfet_01v8 ad=0.169 pd=1.82 as=0.08775 ps=0.92 w=0.65 l=0.15
+X2 a_113_47# B VGND VNB sky130_fd_pr__nfet_01v8 ad=0.08775 pd=0.92 as=0.169 ps=1.82 w=0.65 l=0.15
+X3 Y B VPWR VPB sky130_fd_pr__pfet_01v8_hvt ad=0.135 pd=1.27 as=0.26 ps=2.52 w=1 l=0.15
+.ends
+
+.subckt sky130_fd_sc_hd__nor2_1 A B VGND VNB VPB VPWR Y
+X0 VPWR A a_109_297# VPB sky130_fd_pr__pfet_01v8_hvt ad=0.26 pd=2.52 as=0.105 ps=1.21 w=1 l=0.15
+X1 VGND A Y VNB sky130_fd_pr__nfet_01v8 ad=0.169 pd=1.82 as=0.08775 ps=0.92 w=0.65 l=0.15
+X2 a_109_297# B Y VPB sky130_fd_pr__pfet_01v8_hvt ad=0.105 pd=1.21 as=0.26 ps=2.52 w=1 l=0.15
+X3 Y B VGND VNB sky130_fd_pr__nfet_01v8 ad=0.08775 pd=0.92 as=0.169 ps=1.82 w=0.65 l=0.15
+.ends
+
+.subckt sky130_fd_sc_hd__o21ai_1 A1 A2 B1 VGND VNB VPB VPWR Y
+X0 Y A2 a_109_297# VPB sky130_fd_pr__pfet_01v8_hvt ad=0.174 pd=1.39 as=0.105 ps=1.21 w=1 l=0.15
+X1 VPWR B1 Y VPB sky130_fd_pr__pfet_01v8_hvt ad=0.182 pd=1.92 as=0.174 ps=1.39 w=0.7 l=0.15
+X2 a_27_47# A2 VGND VNB sky130_fd_pr__nfet_01v8 ad=0.08775 pd=0.92 as=0.10725 ps=0.98 w=0.65 l=0.15
+X3 Y B1 a_27_47# VNB sky130_fd_pr__nfet_01v8 ad=0.169 pd=1.82 as=0.08775 ps=0.92 w=0.65 l=0.15
+X4 a_109_297# A1 VPWR VPB sky130_fd_pr__pfet_01v8_hvt ad=0.105 pd=1.21 as=0.26 ps=2.52 w=1 l=0.15
+X5 VGND A1 a_27_47# VNB sky130_fd_pr__nfet_01v8 ad=0.10725 pd=0.98 as=0.169 ps=1.82 w=0.65 l=0.15
+.ends
+
+.subckt sky130_fd_sc_hd__inv_1 A VGND VNB VPB VPWR Y
+X0 Y A VGND VNB sky130_fd_pr__nfet_01v8 ad=0.169 pd=1.82 as=0.169 ps=1.82 w=0.65 l=0.15
+X1 Y A VPWR VPB sky130_fd_pr__pfet_01v8_hvt ad=0.26 pd=2.52 as=0.26 ps=2.52 w=1 l=0.15
+.ends
+
+.subckt comp_2bit B1 A1 B0 A0 G P GND x8/VPB VDD VSUBS
+Xx2 x3/B A1 GND VSUBS x8/VPB VDD x2/Y sky130_fd_sc_hd__nand2_1
+Xx3 A1 x3/B GND VSUBS x8/VPB VDD x8/B sky130_fd_sc_hd__nor2_1
+Xx4 x6/Y x8/B x2/Y GND VSUBS x8/VPB VDD G sky130_fd_sc_hd__o21ai_1
+Xx5 B0 GND VSUBS x8/VPB VDD x7/B sky130_fd_sc_hd__inv_1
+Xx6 x7/B A0 GND VSUBS x8/VPB VDD x6/Y sky130_fd_sc_hd__nand2_1
+Xx7 A0 x7/B GND VSUBS x8/VPB VDD x8/A sky130_fd_sc_hd__nor2_1
+Xx8 x8/A x8/B GND VSUBS x8/VPB VDD P sky130_fd_sc_hd__nor2_1
+Xx41 B1 GND VSUBS x8/VPB VDD x3/B sky130_fd_sc_hd__inv_1
+.ends
+
+.subckt sky130_fd_sc_hd__nor2b_1 A B_N VGND VNB VPB VPWR Y
+X0 Y a_74_47# a_265_297# VPB sky130_fd_pr__pfet_01v8_hvt ad=0.26 pd=2.52 as=0.105 ps=1.21 w=1 l=0.15
+X1 VPWR B_N a_74_47# VPB sky130_fd_pr__pfet_01v8_hvt ad=0.1573 pd=1.39 as=0.1092 ps=1.36 w=0.42 l=0.15
+X2 a_265_297# A VPWR VPB sky130_fd_pr__pfet_01v8_hvt ad=0.105 pd=1.21 as=0.1573 ps=1.39 w=1 l=0.15
+X3 Y A VGND VNB sky130_fd_pr__nfet_01v8 ad=0.08775 pd=0.92 as=0.10025 ps=0.985 w=0.65 l=0.15
+X4 VGND B_N a_74_47# VNB sky130_fd_pr__nfet_01v8 ad=0.10025 pd=0.985 as=0.1092 ps=1.36 w=0.42 l=0.15
+X5 VGND a_74_47# Y VNB sky130_fd_pr__nfet_01v8 ad=0.169 pd=1.82 as=0.08775 ps=0.92 w=0.65 l=0.15
+.ends
+
+.subckt sky130_fd_sc_hd__a21oi_1 A1 A2 B1 VGND VNB VPB VPWR Y
+X0 a_199_47# A1 Y VNB sky130_fd_pr__nfet_01v8 ad=0.09588 pd=0.945 as=0.091 ps=0.93 w=0.65 l=0.15
+X1 a_113_297# A2 VPWR VPB sky130_fd_pr__pfet_01v8_hvt ad=0.265 pd=2.53 as=0.1475 ps=1.295 w=1 l=0.15
+X2 Y B1 VGND VNB sky130_fd_pr__nfet_01v8 ad=0.091 pd=0.93 as=0.17225 ps=1.83 w=0.65 l=0.15
+X3 VPWR A1 a_113_297# VPB sky130_fd_pr__pfet_01v8_hvt ad=0.1475 pd=1.295 as=0.14 ps=1.28 w=1 l=0.15
+X4 a_113_297# B1 Y VPB sky130_fd_pr__pfet_01v8_hvt ad=0.14 pd=1.28 as=0.265 ps=2.53 w=1 l=0.15
+X5 VGND A2 a_199_47# VNB sky130_fd_pr__nfet_01v8 ad=0.17225 pd=1.83 as=0.09588 ps=0.945 w=0.65 l=0.15
+.ends
+
+.subckt comp_8bit LT EQ GND GT VDD A0 B0 A2 A3 B3 A1 A5 A4 B4 B5 B6 A6 B2 B1 B7 A7
+Xx1 A7 B7 B6 A6 x1/G x1/P GND VDD VDD GND comp_2bit
+Xx2 B5 A5 B4 A4 x2/G x2/P GND VDD VDD GND comp_2bit
+Xx4 B3 A3 B2 A2 x4/G x4/P GND VDD VDD GND comp_2bit
+Xx6 B1 A1 B0 A0 x6/G x6/P GND VDD VDD GND comp_2bit
+Xx40 GT x39/Y GND GND VDD VDD EQ sky130_fd_sc_hd__nor2b_1
+Xsky130_fd_sc_hd__a21oi_1_0 x2/G x1/P x1/G GND GND VDD VDD x10/B1 sky130_fd_sc_hd__a21oi_1
+Xsky130_fd_sc_hd__a21oi_1_1 x6/G x4/P x4/G GND GND VDD VDD x10/A2 sky130_fd_sc_hd__a21oi_1
+Xx10 x39/A x10/A2 x10/B1 GND GND VDD VDD GT sky130_fd_sc_hd__o21ai_1
+Xx11 x39/Y GT GND GND VDD VDD LT sky130_fd_sc_hd__nor2_1
+Xsky130_fd_sc_hd__nand2_1_0 x1/P x2/P GND GND VDD VDD x39/A sky130_fd_sc_hd__nand2_1
+Xsky130_fd_sc_hd__nand2_1_1 x4/P x6/P GND GND VDD VDD x39/B sky130_fd_sc_hd__nand2_1
+Xx39 x39/A x39/B GND GND VDD VDD x39/Y sky130_fd_sc_hd__nor2_1
+.ends
+

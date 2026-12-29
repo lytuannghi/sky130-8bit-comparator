@@ -1,0 +1,704 @@
+*SPEF "IEEE 1481-1998"
+*DESIGN "comp_8bit"
+*DATE "-"
+*VENDOR "magic + pex2sta.py"
+*PROGRAM "pex2sta.py"
+*VERSION "2.0"
+*DESIGN_FLOW "LUMPED_C"
+*DIVIDER /
+*DELIMITER :
+*BUS_DELIMITER [ ]
+*T_UNIT 1 NS
+*C_UNIT 1 FF
+*R_UNIT 1 OHM
+*L_UNIT 1 HENRY
+
+*PORTS
+A0 I
+B0 I
+A2 I
+A3 I
+B3 I
+A1 I
+A5 I
+A4 I
+B4 I
+B5 I
+B6 I
+A6 I
+B2 I
+B1 I
+B7 I
+A7 I
+LT O
+EQ O
+GT O
+
+*D_NET A0 2.12153
+*CONN
+*P A0 I
+*I x6/x6:B I
+*I x6/x7:A I
+*CAP
+1 A0:1 2.12153
+*RES
+1 A0:1 A0 0.001
+2 A0:1 x6/x6:B 0.001
+3 A0:1 x6/x7:A 0.001
+*END
+
+*D_NET A1 0.69577
+*CONN
+*P A1 I
+*I x6/x2:B I
+*I x6/x3:A I
+*CAP
+1 A1:1 0.69577
+*RES
+1 A1:1 A1 0.001
+2 A1:1 x6/x2:B 0.001
+3 A1:1 x6/x3:A 0.001
+*END
+
+*D_NET A2 2.11741
+*CONN
+*P A2 I
+*I x4/x6:B I
+*I x4/x7:A I
+*CAP
+1 A2:1 2.11741
+*RES
+1 A2:1 A2 0.001
+2 A2:1 x4/x6:B 0.001
+3 A2:1 x4/x7:A 0.001
+*END
+
+*D_NET A3 0.70573
+*CONN
+*P A3 I
+*I x4/x2:B I
+*I x4/x3:A I
+*CAP
+1 A3:1 0.70573
+*RES
+1 A3:1 A3 0.001
+2 A3:1 x4/x2:B 0.001
+3 A3:1 x4/x3:A 0.001
+*END
+
+*D_NET A4 2.11802
+*CONN
+*P A4 I
+*I x2/x6:B I
+*I x2/x7:A I
+*CAP
+1 A4:1 2.11802
+*RES
+1 A4:1 A4 0.001
+2 A4:1 x2/x6:B 0.001
+3 A4:1 x2/x7:A 0.001
+*END
+
+*D_NET A5 0.70573
+*CONN
+*P A5 I
+*I x2/x2:B I
+*I x2/x3:A I
+*CAP
+1 A5:1 0.70573
+*RES
+1 A5:1 A5 0.001
+2 A5:1 x2/x2:B 0.001
+3 A5:1 x2/x3:A 0.001
+*END
+
+*D_NET A6 2.12068
+*CONN
+*P A6 I
+*I x1/x6:B I
+*I x1/x7:A I
+*CAP
+1 A6:1 2.12068
+*RES
+1 A6:1 A6 0.001
+2 A6:1 x1/x6:B 0.001
+3 A6:1 x1/x7:A 0.001
+*END
+
+*D_NET A7 0.06848
+*CONN
+*P A7 I
+*I x1/x41:A I
+*CAP
+1 A7:1 0.06848
+*RES
+1 A7:1 A7 0.001
+2 A7:1 x1/x41:A 0.001
+*END
+
+*D_NET B0 2.61413
+*CONN
+*P B0 I
+*I x6/x5:A I
+*CAP
+1 B0:1 2.61413
+*RES
+1 B0:1 B0 0.001
+2 B0:1 x6/x5:A 0.001
+*END
+
+*D_NET B1 0.06848
+*CONN
+*P B1 I
+*I x6/x41:A I
+*CAP
+1 B1:1 0.06848
+*RES
+1 B1:1 B1 0.001
+2 B1:1 x6/x41:A 0.001
+*END
+
+*D_NET B2 2.61106
+*CONN
+*P B2 I
+*I x4/x5:A I
+*CAP
+1 B2:1 2.61106
+*RES
+1 B2:1 B2 0.001
+2 B2:1 x4/x5:A 0.001
+*END
+
+*D_NET B3 0.07395
+*CONN
+*P B3 I
+*I x4/x41:A I
+*CAP
+1 B3:1 0.07395
+*RES
+1 B3:1 B3 0.001
+2 B3:1 x4/x41:A 0.001
+*END
+
+*D_NET B4 2.61704
+*CONN
+*P B4 I
+*I x2/x5:A I
+*CAP
+1 B4:1 2.61704
+*RES
+1 B4:1 B4 0.001
+2 B4:1 x2/x5:A 0.001
+*END
+
+*D_NET B5 0.07395
+*CONN
+*P B5 I
+*I x2/x41:A I
+*CAP
+1 B5:1 0.07395
+*RES
+1 B5:1 B5 0.001
+2 B5:1 x2/x41:A 0.001
+*END
+
+*D_NET B6 2.60815
+*CONN
+*P B6 I
+*I x1/x5:A I
+*CAP
+1 B6:1 2.60815
+*RES
+1 B6:1 B6 0.001
+2 B6:1 x1/x5:A 0.001
+*END
+
+*D_NET B7 0.69578
+*CONN
+*P B7 I
+*I x1/x2:B I
+*I x1/x3:A I
+*CAP
+1 B7:1 0.69578
+*RES
+1 B7:1 B7 0.001
+2 B7:1 x1/x2:B 0.001
+3 B7:1 x1/x3:A 0.001
+*END
+
+*D_NET EQ 0.56497
+*CONN
+*P EQ O
+*I x40:Y O
+*CAP
+1 EQ:1 0.56497
+*RES
+1 EQ:1 EQ 0.001
+2 EQ:1 x40:Y 0.001
+*END
+
+*D_NET GT 1.57314
+*CONN
+*P GT O
+*I x40:A I
+*I x10:Y O
+*I x11:B I
+*CAP
+1 GT:1 1.57314
+*RES
+1 GT:1 GT 0.001
+2 GT:1 x40:A 0.001
+3 GT:1 x10:Y 0.001
+4 GT:1 x11:B 0.001
+*END
+
+*D_NET LT 0.22358
+*CONN
+*P LT O
+*I x11:Y O
+*CAP
+1 LT:1 0.22358
+*RES
+1 LT:1 LT 0.001
+2 LT:1 x11:Y 0.001
+*END
+
+*D_NET n_x1_G 2.51496
+*CONN
+*I x1/x4:Y O
+*I x9:B1 I
+*CAP
+1 n_x1_G:1 2.51496
+*RES
+1 n_x1_G:1 x1/x4:Y 0.001
+2 n_x1_G:1 x9:B1 0.001
+*END
+
+*D_NET n_x1_P 1.79623
+*CONN
+*I x1/x8:Y O
+*I x9:A2 I
+*I x20:A I
+*CAP
+1 n_x1_P:1 1.79623
+*RES
+1 n_x1_P:1 x1/x8:Y 0.001
+2 n_x1_P:1 x9:A2 0.001
+3 n_x1_P:1 x20:A 0.001
+*END
+
+*D_NET x1/n_x2_Y 0.75570
+*CONN
+*I x1/x2:Y O
+*I x1/x4:B1 I
+*CAP
+1 x1/n_x2_Y:1 0.75570
+*RES
+1 x1/n_x2_Y:1 x1/x2:Y 0.001
+2 x1/n_x2_Y:1 x1/x4:B1 0.001
+*END
+
+*D_NET x1/n_x3_B 0.23569
+*CONN
+*I x1/x2:A I
+*I x1/x3:B I
+*I x1/x41:Y O
+*CAP
+1 x1/n_x3_B:1 0.23569
+*RES
+1 x1/n_x3_B:1 x1/x2:A 0.001
+2 x1/n_x3_B:1 x1/x3:B 0.001
+3 x1/n_x3_B:1 x1/x41:Y 0.001
+*END
+
+*D_NET x1/n_x6_Y 1.42865
+*CONN
+*I x1/x4:A1 I
+*I x1/x6:Y O
+*CAP
+1 x1/n_x6_Y:1 1.42865
+*RES
+1 x1/n_x6_Y:1 x1/x4:A1 0.001
+2 x1/n_x6_Y:1 x1/x6:Y 0.001
+*END
+
+*D_NET x1/n_x7_B 0.56073
+*CONN
+*I x1/x5:Y O
+*I x1/x6:A I
+*I x1/x7:B I
+*CAP
+1 x1/n_x7_B:1 0.56073
+*RES
+1 x1/n_x7_B:1 x1/x5:Y 0.001
+2 x1/n_x7_B:1 x1/x6:A 0.001
+3 x1/n_x7_B:1 x1/x7:B 0.001
+*END
+
+*D_NET x1/n_x8_A 0.34489
+*CONN
+*I x1/x7:Y O
+*I x1/x8:A I
+*CAP
+1 x1/n_x8_A:1 0.34489
+*RES
+1 x1/n_x8_A:1 x1/x7:Y 0.001
+2 x1/n_x8_A:1 x1/x8:A 0.001
+*END
+
+*D_NET x1/n_x8_B 0.70626
+*CONN
+*I x1/x3:Y O
+*I x1/x4:A2 I
+*I x1/x8:B I
+*CAP
+1 x1/n_x8_B:1 0.70626
+*RES
+1 x1/n_x8_B:1 x1/x3:Y 0.001
+2 x1/n_x8_B:1 x1/x4:A2 0.001
+3 x1/n_x8_B:1 x1/x8:B 0.001
+*END
+
+*D_NET n_x10_A2 0.88363
+*CONN
+*I x3:Y O
+*I x10:A2 I
+*CAP
+1 n_x10_A2:1 0.88363
+*RES
+1 n_x10_A2:1 x3:Y 0.001
+2 n_x10_A2:1 x10:A2 0.001
+*END
+
+*D_NET n_x10_B1 0.76162
+*CONN
+*I x9:Y O
+*I x10:B1 I
+*CAP
+1 n_x10_B1:1 0.76162
+*RES
+1 n_x10_B1:1 x9:Y 0.001
+2 n_x10_B1:1 x10:B1 0.001
+*END
+
+*D_NET n_x2_G 2.78522
+*CONN
+*I x2/x4:Y O
+*I x9:A1 I
+*CAP
+1 n_x2_G:1 2.78522
+*RES
+1 n_x2_G:1 x2/x4:Y 0.001
+2 n_x2_G:1 x9:A1 0.001
+*END
+
+*D_NET n_x2_P 2.34619
+*CONN
+*I x2/x8:Y O
+*I x20:B I
+*CAP
+1 n_x2_P:1 2.34619
+*RES
+1 n_x2_P:1 x2/x8:Y 0.001
+2 n_x2_P:1 x20:B 0.001
+*END
+
+*D_NET x2/n_x2_Y 0.93692
+*CONN
+*I x2/x2:Y O
+*I x2/x4:B1 I
+*CAP
+1 x2/n_x2_Y:1 0.93692
+*RES
+1 x2/n_x2_Y:1 x2/x2:Y 0.001
+2 x2/n_x2_Y:1 x2/x4:B1 0.001
+*END
+
+*D_NET x2/n_x3_B 0.26548
+*CONN
+*I x2/x2:A I
+*I x2/x3:B I
+*I x2/x41:Y O
+*CAP
+1 x2/n_x3_B:1 0.26548
+*RES
+1 x2/n_x3_B:1 x2/x2:A 0.001
+2 x2/n_x3_B:1 x2/x3:B 0.001
+3 x2/n_x3_B:1 x2/x41:Y 0.001
+*END
+
+*D_NET x2/n_x6_Y 1.44369
+*CONN
+*I x2/x4:A1 I
+*I x2/x6:Y O
+*CAP
+1 x2/n_x6_Y:1 1.44369
+*RES
+1 x2/n_x6_Y:1 x2/x4:A1 0.001
+2 x2/n_x6_Y:1 x2/x6:Y 0.001
+*END
+
+*D_NET x2/n_x7_B 0.61948
+*CONN
+*I x2/x5:Y O
+*I x2/x6:A I
+*I x2/x7:B I
+*CAP
+1 x2/n_x7_B:1 0.61948
+*RES
+1 x2/n_x7_B:1 x2/x5:Y 0.001
+2 x2/n_x7_B:1 x2/x6:A 0.001
+3 x2/n_x7_B:1 x2/x7:B 0.001
+*END
+
+*D_NET x2/n_x8_A 0.36284
+*CONN
+*I x2/x7:Y O
+*I x2/x8:A I
+*CAP
+1 x2/n_x8_A:1 0.36284
+*RES
+1 x2/n_x8_A:1 x2/x7:Y 0.001
+2 x2/n_x8_A:1 x2/x8:A 0.001
+*END
+
+*D_NET x2/n_x8_B 0.73657
+*CONN
+*I x2/x3:Y O
+*I x2/x4:A2 I
+*I x2/x8:B I
+*CAP
+1 x2/n_x8_B:1 0.73657
+*RES
+1 x2/n_x8_B:1 x2/x3:Y 0.001
+2 x2/n_x8_B:1 x2/x4:A2 0.001
+3 x2/n_x8_B:1 x2/x8:B 0.001
+*END
+
+*D_NET n_x39_A 1.01298
+*CONN
+*I x10:A1 I
+*I x20:Y O
+*I x39:A I
+*CAP
+1 n_x39_A:1 1.01298
+*RES
+1 n_x39_A:1 x10:A1 0.001
+2 n_x39_A:1 x20:Y 0.001
+3 n_x39_A:1 x39:A 0.001
+*END
+
+*D_NET n_x39_B 1.08361
+*CONN
+*I x5:Y O
+*I x39:B I
+*CAP
+1 n_x39_B:1 1.08361
+*RES
+1 n_x39_B:1 x5:Y 0.001
+2 n_x39_B:1 x39:B 0.001
+*END
+
+*D_NET n_x39_Y 2.09248
+*CONN
+*I x40:B_N I
+*I x11:A I
+*I x39:Y O
+*CAP
+1 n_x39_Y:1 2.09248
+*RES
+1 n_x39_Y:1 x40:B_N 0.001
+2 n_x39_Y:1 x11:A 0.001
+3 n_x39_Y:1 x39:Y 0.001
+*END
+
+*D_NET n_x4_G 2.55392
+*CONN
+*I x4/x4:Y O
+*I x3:B1 I
+*CAP
+1 n_x4_G:1 2.55392
+*RES
+1 n_x4_G:1 x4/x4:Y 0.001
+2 n_x4_G:1 x3:B1 0.001
+*END
+
+*D_NET n_x4_P 1.88411
+*CONN
+*I x4/x8:Y O
+*I x3:A2 I
+*I x5:A I
+*CAP
+1 n_x4_P:1 1.88411
+*RES
+1 n_x4_P:1 x4/x8:Y 0.001
+2 n_x4_P:1 x3:A2 0.001
+3 n_x4_P:1 x5:A 0.001
+*END
+
+*D_NET x4/n_x2_Y 0.93693
+*CONN
+*I x4/x2:Y O
+*I x4/x4:B1 I
+*CAP
+1 x4/n_x2_Y:1 0.93693
+*RES
+1 x4/n_x2_Y:1 x4/x2:Y 0.001
+2 x4/n_x2_Y:1 x4/x4:B1 0.001
+*END
+
+*D_NET x4/n_x3_B 0.26548
+*CONN
+*I x4/x2:A I
+*I x4/x3:B I
+*I x4/x41:Y O
+*CAP
+1 x4/n_x3_B:1 0.26548
+*RES
+1 x4/n_x3_B:1 x4/x2:A 0.001
+2 x4/n_x3_B:1 x4/x3:B 0.001
+3 x4/n_x3_B:1 x4/x41:Y 0.001
+*END
+
+*D_NET x4/n_x6_Y 1.44370
+*CONN
+*I x4/x4:A1 I
+*I x4/x6:Y O
+*CAP
+1 x4/n_x6_Y:1 1.44370
+*RES
+1 x4/n_x6_Y:1 x4/x4:A1 0.001
+2 x4/n_x6_Y:1 x4/x6:Y 0.001
+*END
+
+*D_NET x4/n_x7_B 0.59123
+*CONN
+*I x4/x5:Y O
+*I x4/x6:A I
+*I x4/x7:B I
+*CAP
+1 x4/n_x7_B:1 0.59123
+*RES
+1 x4/n_x7_B:1 x4/x5:Y 0.001
+2 x4/n_x7_B:1 x4/x6:A 0.001
+3 x4/n_x7_B:1 x4/x7:B 0.001
+*END
+
+*D_NET x4/n_x8_A 0.36284
+*CONN
+*I x4/x7:Y O
+*I x4/x8:A I
+*CAP
+1 x4/n_x8_A:1 0.36284
+*RES
+1 x4/n_x8_A:1 x4/x7:Y 0.001
+2 x4/n_x8_A:1 x4/x8:A 0.001
+*END
+
+*D_NET x4/n_x8_B 0.73657
+*CONN
+*I x4/x3:Y O
+*I x4/x4:A2 I
+*I x4/x8:B I
+*CAP
+1 x4/n_x8_B:1 0.73657
+*RES
+1 x4/n_x8_B:1 x4/x3:Y 0.001
+2 x4/n_x8_B:1 x4/x4:A2 0.001
+3 x4/n_x8_B:1 x4/x8:B 0.001
+*END
+
+*D_NET n_x6_G 2.78526
+*CONN
+*I x6/x4:Y O
+*I x3:A1 I
+*CAP
+1 n_x6_G:1 2.78526
+*RES
+1 n_x6_G:1 x6/x4:Y 0.001
+2 n_x6_G:1 x3:A1 0.001
+*END
+
+*D_NET n_x6_P 2.27231
+*CONN
+*I x6/x8:Y O
+*I x5:B I
+*CAP
+1 n_x6_P:1 2.27231
+*RES
+1 n_x6_P:1 x6/x8:Y 0.001
+2 n_x6_P:1 x5:B 0.001
+*END
+
+*D_NET x6/n_x2_Y 0.75563
+*CONN
+*I x6/x2:Y O
+*I x6/x4:B1 I
+*CAP
+1 x6/n_x2_Y:1 0.75563
+*RES
+1 x6/n_x2_Y:1 x6/x2:Y 0.001
+2 x6/n_x2_Y:1 x6/x4:B1 0.001
+*END
+
+*D_NET x6/n_x3_B 0.23569
+*CONN
+*I x6/x2:A I
+*I x6/x3:B I
+*I x6/x41:Y O
+*CAP
+1 x6/n_x3_B:1 0.23569
+*RES
+1 x6/n_x3_B:1 x6/x2:A 0.001
+2 x6/n_x3_B:1 x6/x3:B 0.001
+3 x6/n_x3_B:1 x6/x41:Y 0.001
+*END
+
+*D_NET x6/n_x6_Y 1.42864
+*CONN
+*I x6/x4:A1 I
+*I x6/x6:Y O
+*CAP
+1 x6/n_x6_Y:1 1.42864
+*RES
+1 x6/n_x6_Y:1 x6/x4:A1 0.001
+2 x6/n_x6_Y:1 x6/x6:Y 0.001
+*END
+
+*D_NET x6/n_x7_B 0.56899
+*CONN
+*I x6/x5:Y O
+*I x6/x6:A I
+*I x6/x7:B I
+*CAP
+1 x6/n_x7_B:1 0.56899
+*RES
+1 x6/n_x7_B:1 x6/x5:Y 0.001
+2 x6/n_x7_B:1 x6/x6:A 0.001
+3 x6/n_x7_B:1 x6/x7:B 0.001
+*END
+
+*D_NET x6/n_x8_A 0.34486
+*CONN
+*I x6/x7:Y O
+*I x6/x8:A I
+*CAP
+1 x6/n_x8_A:1 0.34486
+*RES
+1 x6/n_x8_A:1 x6/x7:Y 0.001
+2 x6/n_x8_A:1 x6/x8:A 0.001
+*END
+
+*D_NET x6/n_x8_B 0.70622
+*CONN
+*I x6/x3:Y O
+*I x6/x4:A2 I
+*I x6/x8:B I
+*CAP
+1 x6/n_x8_B:1 0.70622
+*RES
+1 x6/n_x8_B:1 x6/x3:Y 0.001
+2 x6/n_x8_B:1 x6/x4:A2 0.001
+3 x6/n_x8_B:1 x6/x8:B 0.001
+*END
+
