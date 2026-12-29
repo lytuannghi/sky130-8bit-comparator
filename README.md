@@ -6,6 +6,31 @@ Designed, laid out, extracted, and signed off by **Lý Tuấn Nghi** (`lytuanngh
 
 ---
 
+## Visual Overview
+
+| Top-Level Architecture (`comp_8bit`) | Leaf Schematic (`comp_2bit`, Xschem) |
+| :---: | :---: |
+| ![comp_8bit Top-Level Schematic](docs/figures/schematic_top.png) | ![comp_2bit Xschem Schematic](docs/figures/schematic_comp2bit.png) |
+
+| Full-Custom GDSII Layout (`173.30 µm²`, `met1`/`met2`) | Magic 8.3 Verification (`DRC = 0`) |
+| :---: | :---: |
+| ![GDSII Layout](docs/figures/layout_gds.png) | ![Magic DRC=0](docs/figures/magic_layout_drc0.png) |
+
+![Ngspice Post-Layout Transient Waveform](docs/figures/ngspice_post_waveform.png)
+
+---
+
+## Architecture Comparison
+
+| Feature | Conventional Magnitude + Sign-Conversion | This Design (OR-Based Full-Tree + MSB Swap) |
+| :--- | :--- | :--- |
+| **Signed Two's Complement Handling** | Extra sign/XOR logic or mux stage on MSB | Zero-cost input swap (`A[7] ↔ B[7]`) at `x1` (**0 extra cells**) |
+| **Logic Depth & Tree Structure** | Ripple-style cascade (`O(N)` carry stages) | Balanced 2-bit → 4-bit → 8-bit prefix tree (`O(log N)`) |
+| **Standard Cell Efficiency** | Higher gate count & routing congestion | **40** `_1` drive-strength cells (+ 3 shared tap cells), `met1`/`met2` only |
+| **Verified Critical-Path Timing (TT 25 °C, 1.8 V)** | — | `0.69 ns` pre-layout / `0.78 ns` post-SPEF / `0.874 ns` Ngspice post-layout |
+
+---
+
 ## Key Sign-Off Results (`sky130_fd_sc_hd__tt_025C_1v80`, TT 25 °C / 1.8 V)
 
 | Metric | Result | Evidence Log |
